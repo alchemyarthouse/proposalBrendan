@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aureus Art Studio × Alchemy ArtHouse</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a09;
+    --bg2: #111110;
+    --bg3: #181816;
+    --accent: #E8520A;
+    --text: #F2F2F0;
+    --text-muted: #8a8a84;
+    --border: rgba(242,242,240,0.08);
+    --border-accent: rgba(232,82,10,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.45;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* HEADER */
+  .header {
+    padding: 36px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    animation: fadeDown 0.8s ease forwards;
+  }
+
+  .logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .logo span { color: var(--accent); }
+
+  .header-right {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 110px 60px 90px;
+    max-width: 880px;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+  }
+
+  .hero h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 36px;
+    color: var(--text);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    color: var(--text-muted);
+  }
+
+  .hero-body {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.8;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 60px;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 80px 60px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* LETTER */
+  .letter {
+    max-width: 660px;
+  }
+  .letter p {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    line-height: 1.85;
+  }
+  .letter p strong {
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  /* AUDIT GRID */
+  .audit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .audit-item {
+    background: var(--bg2);
+    padding: 36px 40px;
+    transition: background 0.3s ease;
+  }
+  .audit-item:hover { background: var(--bg3); }
+
+  .audit-item h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .audit-item .finding {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .audit-item p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  .audit-item.critical h4 { color: #e85a0a; }
+  .audit-item.critical {
+    border-left: 2px solid var(--accent);
+  }
+
+  /* STRATEGY */
+  .strategy-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 48px 52px;
+    margin-bottom: 2px;
+  }
+
+  .strategy-block h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+
+  .strategy-block p {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 640px;
+    line-height: 1.8;
+  }
+
+  .strategy-block ul {
+    list-style: none;
+    margin-top: 20px;
+  }
+
+  .strategy-block ul li {
+    font-size: 14px;
+    color: var(--text-muted);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    padding-left: 20px;
+    position: relative;
+  }
+  .strategy-block ul li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 8px;
+    top: 12px;
+  }
+
+  /* TIERS */
+  .tiers {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .tier {
+    background: var(--bg2);
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s ease;
+    position: relative;
+  }
+  .tier:hover { background: var(--bg3); }
+
+  .tier.featured {
+    background: var(--bg3);
+    border-top: 2px solid var(--accent);
+  }
+
+  .tier-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+
+  .tier h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .tier .tier-price {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tier .tier-price strong {
+    display: block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+
+  .tier ul {
+    list-style: none;
+    flex: 1;
+    margin-bottom: 40px;
+  }
+
+  .tier ul li {
+    font-size: 14px;
+    color: var(--text-muted);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .tier ul li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 8px;
+    top: 14px;
+  }
+
+  .tier-cta {
+    display: block;
+    text-align: center;
+    padding: 16px 24px;
+    border: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-top: auto;
+  }
+  .tier-cta:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    background: rgba(232,82,10,0.06);
+  }
+
+  .tier.featured .tier-cta {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    font-weight: 500;
+  }
+  .tier.featured .tier-cta:hover {
+    background: #ff6a20;
+  }
+
+  /* GUERRILLA */
+  .guerrilla-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .guerrilla-item {
+    background: var(--bg2);
+    padding: 36px 40px;
+    transition: background 0.3s ease;
+  }
+  .guerrilla-item:hover { background: var(--bg3); }
+
+  .guerrilla-item h4 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .guerrilla-item p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  .guerrilla-item .tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--border-accent);
+    padding: 3px 10px;
+    margin-bottom: 16px;
+    border-radius: 2px;
+  }
+
+  /* ROADMAP */
+  .roadmap {
+    position: relative;
+  }
+
+  .roadmap-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 48px;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .roadmap-phase {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-top: 4px;
+  }
+
+  .roadmap-content h4 {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .roadmap-content p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  /* PHOTO NOTE */
+  .photo-note {
+    background: var(--bg2);
+    border: 1px solid var(--border-accent);
+    border-left: 3px solid var(--accent);
+    padding: 36px 44px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .photo-note-icon {
+    font-size: 24px;
+    color: var(--accent);
+    padding-top: 2px;
+  }
+
+  .photo-note h4 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .photo-note p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  /* TERMS */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .tc-item {
+    background: var(--bg2);
+    padding: 32px 40px;
+  }
+
+  .tc-item h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .tc-item p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 100px 60px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .cta-section h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: clamp(32px, 4vw, 52px);
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    line-height: 1.1;
+  }
+
+  .cta-section p {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-contact {
+    font-family: 'DM Mono', monospace;
+    font-size: 18px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .header { padding: 28px 24px; }
+    .hero { padding: 72px 24px 60px; }
+    .section { padding: 60px 24px; }
+    .divider { margin: 0 24px; }
+    .audit-grid { grid-template-columns: 1fr; }
+    .tiers { grid-template-columns: 1fr; }
+    .guerrilla-grid { grid-template-columns: 1fr; }
+    .terms-grid { grid-template-columns: 1fr; }
+    .roadmap-item { grid-template-columns: 1fr; gap: 8px; }
+    .photo-note { grid-template-columns: 1fr; gap: 16px; }
+    .cta-section { padding: 72px 24px; }
+    footer { padding: 28px 24px; flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">Alchemy <span>ArtHouse</span></div>
+  <div class="header-right">
+    Prepared for Brendan McMullan<br>
+    Aureus Art Studio
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">✦ &nbsp; Strategic Proposal &nbsp; &nbsp; June 2026</div>
+  <h1>The studio is ready.<br><em>The world just needs<br>to know it exists.</em></h1>
+  <p class="hero-body">Aureus Art Studio is a strong concept sitting inside weak infrastructure. The space is real. The offer is real. What's missing is a funnel that works. This proposal maps out what we found, what needs to change, and how we build it together.</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- LETTER -->
+<section class="section reveal">
+  <div class="section-label">From us</div>
+  <div class="letter">
+    <p>Brendan, we spent time across both your sites before writing a word of this. Aureus Art Studio is a genuinely compelling space in one of the most creative postcodes in the country. Byron Bay photographers and facilitators are actively looking for somewhere like this.</p>
+    <p>The problem is not the space. The problem is that when people find it, there is <strong>no story, no price, no reason to book immediately.</strong> The funnel leaks at every stage.</p>
+    <p>The good news is that most of what needs fixing is structural. Clean copy, proper pricing, a booking flow that actually works, and a few smart community moves. We have done this before. It is faster than it sounds.</p>
+    <p>Below is the honest audit, our strategic recommendation, and three ways we can help. Take what makes sense. Leave the rest.</p>
+    <p style="margin-top: 32px; color: var(--text); font-weight: 400;">✦ &nbsp; The Alchemy team</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AUDIT -->
+<section class="section reveal">
+  <div class="section-label">The audit</div>
+  <div class="audit-grid">
+    <div class="audit-item critical">
+      <h4>Website</h4>
+      <div class="finding">No pricing anywhere on the site.</div>
+      <p>Photographers make fast decisions. No rate means no booking. Every visitor who wants a number is leaving to find a competitor who shows one.</p>
+    </div>
+    <div class="audit-item critical">
+      <h4>Funnel</h4>
+      <div class="finding">The booking flow works. The traffic strategy does not.</div>
+      <p>Acuity is connected and functional, which is a genuine asset. But paid ads appear to be sending traffic without a clear landing page built for conversion. You're paying for attention you're not keeping.</p>
+    </div>
+    <div class="audit-item">
+      <h4>Visual Assets</h4>
+      <div class="finding">The photos don't do the space justice.</div>
+      <p>Current imagery is functional but not compelling. For a hire studio, the photographs are the product. Warm, editorial shots of the space would lift conversion significantly. A reshoot is worth prioritising.</p>
+    </div>
+    <div class="audit-item">
+      <h4>SEO</h4>
+      <div class="finding">Zero meta descriptions. Zero local search presence.</div>
+      <p>"Photography studio hire Byron Bay" is a search with real intent behind it. Aureus doesn't show up. No Google Business Profile visible. Entirely organic-traffic invisible.</p>
+    </div>
+    <div class="audit-item">
+      <h4>Brand</h4>
+      <div class="finding">The name Aureus is strong. The identity around it is underdeveloped.</div>
+      <p>Aureus means golden. That's a beautiful anchor. Right now the site doesn't carry that weight. The visual language, the copy tone, the spatial feel of the site don't match the quality of what you've actually built.</p>
+    </div>
+    <div class="audit-item">
+      <h4>Strategy</h4>
+      <div class="finding">Two separate businesses with no cross-referral architecture.</div>
+      <p>Brendan McMullan Photography and Aureus Art Studio serve overlapping audiences and share no visible connection. Every photography client Brendan shoots is a potential studio hire client. That pipeline doesn't exist yet.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STRATEGIC RECOMMENDATION -->
+<section class="section reveal">
+  <div class="section-label">Our recommendation</div>
+  <div class="strategy-block" style="margin-bottom: 2px;">
+    <h3>Fix the foundation before scaling the spend.</h3>
+    <p>Paid advertising on top of a leaking funnel is expensive. Before putting more money into traffic, the priority is building a website and landing page that converts the people already looking. Byron Bay has a dense creative community. Get the infrastructure right and word of mouth does a lot of the heavy lifting.</p>
+  </div>
+  <div class="strategy-block" style="margin-bottom: 2px;">
+    <h3>Build the studio hire funnel as its own thing.</h3>
+    <p>Studio hire is a transactional, repeat-purchase product. It needs its own dedicated page with rates, what's included, photos of the space, a simple booking flow, and social proof from photographers who've shot there. This is not the same audience as Sacred Portrait clients and should not be marketed the same way.</p>
+  </div>
+  <div class="strategy-block">
+    <h3>Use the community as the growth engine.</h3>
+    <p>Byron Bay's photographer and creative network is tight and vocal. The fastest path to consistent studio bookings is not more ad spend. It is getting 10 photographers through the door, making their experience exceptional, and letting them talk about it. We have a community activation plan for this built into the growth tier.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHOTO NOTE -->
+<section class="section reveal">
+  <div class="photo-note">
+    <div class="photo-note-icon">✦</div>
+    <div>
+      <h4>A note on the studio photography.</h4>
+      <p>The current images on the Aureus site were taken on-site but are not yet at the level the space deserves. We strongly recommend a half-day reshoot as a priority investment alongside the website build. Warm natural light, styled with a backdrop and a camera bag or two in frame, an editorial feel. This single asset will improve every surface the studio appears on, from the website to Instagram to the booking confirmation email. We can advise on shot list and art direction as part of any engagement.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TIERS -->
+<section class="section reveal">
+  <div class="section-label">How we can help</div>
+  <div class="tiers">
+
+    <div class="tier">
+      <div class="tier-badge">Tier 01</div>
+      <h3>Foundations</h3>
+      <div class="tier-price">
+        <strong>$3,000</strong>
+        One-off. Live within 24 hours.
+      </div>
+      <ul>
+        <li>New Aureus website. Three pages: Home, Studio Hire, Contact.</li>
+        <li>Pricing and inclusions clearly displayed</li>
+        <li>Acuity booking flow integrated and tested</li>
+        <li>Link-in-bio landing page for Instagram</li>
+        <li>Basic SEO setup. Meta titles, descriptions, page structure.</li>
+        <li>Google Business Profile setup for local search visibility</li>
+        <li>Free Vercel hosting. You pay domain only.</li>
+        <li>Copy written for you throughout</li>
+      </ul>
+      <a href="https://buy.stripe.com/00wbJ136P3zW4iYaoT8og05" class="tier-cta" style="background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 500;">Get started</a>
+    </div>
+
+    <div class="tier featured">
+      <div class="tier-badge">✦ &nbsp; Tier 02 &nbsp; Recommended</div>
+      <h3>Full Funnel</h3>
+      <div class="tier-price">
+        <strong>$3,000 upfront</strong>
+        then $1,300 / month
+      </div>
+      <ul>
+        <li>Everything in Foundations</li>
+        <li>Google Search Ads setup and management. $800/month.</li>
+        <li>30 social posts per month. Feed and stories. $500/month.</li>
+        <li>Ad creative aligned to studio hire offer</li>
+        <li>Content templates for ongoing Instagram presence</li>
+        <li>Monthly reporting. What's working, what to adjust.</li>
+        <li>Ads target Byron Bay creatives, photographers, facilitators</li>
+        <li>Cancel the monthly at any time. No lock-in.</li>
+      </ul>
+      <a href="mailto:hello@alchemyart.house?subject=Aureus Proposal - Tier 02 Full Funnel" class="tier-cta">Recommended path</a>
+    </div>
+
+    <div class="tier">
+      <div class="tier-badge">Tier 03</div>
+      <h3>Growth</h3>
+      <div class="tier-price">
+        <strong>$3,500 upfront</strong>
+        then $1,800 / month
+      </div>
+      <ul>
+        <li>Everything in Full Funnel</li>
+        <li>Community activation strategy. Founding photographer offer, referral program, local creative partnerships.</li>
+        <li>Cross-referral architecture between Aureus and Brendan McMullan Photography</li>
+        <li>Guerrilla tactics. Collateral for local cafes, studios, co-working spaces.</li>
+        <li>Email capture setup and welcome sequence for studio enquiries</li>
+        <li>Quarterly strategy review and roadmap update</li>
+        <li>Priority response and ongoing advisory access</li>
+      </ul>
+      <a href="mailto:hello@alchemyart.house?subject=Aureus Proposal - Tier 03 Growth" class="tier-cta">Let's talk</a>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GUERRILLA TACTICS -->
+<section class="section reveal">
+  <div class="section-label">Community and guerrilla tactics</div>
+  <div class="guerrilla-grid">
+    <div class="guerrilla-item">
+      <div class="tag">Founding offer</div>
+      <h4>The founding photographer program.</h4>
+      <p>Offer the first 20 bookings at a discounted rate in exchange for a testimonial and an Instagram tag. Fills the calendar fast, builds social proof, and creates a community of advocates who have a personal stake in the studio's success.</p>
+    </div>
+    <div class="guerrilla-item">
+      <div class="tag">Network</div>
+      <h4>Work the creative network first.</h4>
+      <p>Brendan has a decade in photography. Every past client, every photographer colleague, every creative contact is a warm lead. A personal message, a quick tour, a first-booking offer. Before any ad spend, exhaust the warm list.</p>
+    </div>
+    <div class="guerrilla-item">
+      <div class="tag">Partnerships</div>
+      <h4>Partner with local creatives who need a space.</h4>
+      <p>Makeup artists, stylists, breathwork facilitators, yoga teachers, workshop hosts. These people have audiences who need exactly what Aureus offers. A referral arrangement costs nothing and compounds over time.</p>
+    </div>
+    <div class="guerrilla-item">
+      <div class="tag">Physical</div>
+      <h4>Put the studio in front of people offline.</h4>
+      <p>A well-designed rate card in the right Byron Bay cafes, gyms, and co-working spaces. A QR code to the booking page. Simple, cheap, and reaches exactly the local creative demographic who walks through those doors.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ROADMAP -->
+<section class="section reveal">
+  <div class="section-label">What happens when</div>
+  <div class="roadmap">
+    <div class="roadmap-item">
+      <div class="roadmap-phase">Week 1</div>
+      <div class="roadmap-content">
+        <h4>Foundation built and live.</h4>
+        <p>New website live on Vercel within 24 hours of brief sign-off. Link-in-bio landing page live simultaneously. Google Business Profile submitted. Existing Acuity booking link tested and integrated throughout.</p>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-phase">Week 2</div>
+      <div class="roadmap-content">
+        <h4>Warm network activation.</h4>
+        <p>Founding photographer offer goes out to Brendan's personal network. Direct messages, not mass email. Targeted and personal. Goal is 5 to 10 bookings confirmed before any paid spend begins.</p>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-phase">Week 3</div>
+      <div class="roadmap-content">
+        <h4>Ads go live. Content begins.</h4>
+        <p>Google Search Ads targeting Byron Bay photographers and creatives. First social content batch published. Instagram bio updated to point to new landing page. Physical collateral placed at key local venues.</p>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="roadmap-phase">Month 2+</div>
+      <div class="roadmap-content">
+        <h4>Optimise and scale.</h4>
+        <p>Monthly review of what's converting. Ad spend adjusted based on real data. Content strategy refined. Partnership conversations ongoing. Email capture building toward a warm list for future offers and events.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TERMS -->
+<section class="section reveal">
+  <div class="section-label">Terms</div>
+  <div class="terms-grid">
+    <div class="tc-item">
+      <h4>Payment</h4>
+      <p>100% upfront for website build. Monthly services billed at the start of each calendar month. Ad spend is paid direct to Google by you.</p>
+    </div>
+    <div class="tc-item">
+      <h4>Turnaround</h4>
+      <p>Website live within 24 hours of brief sign-off and payment received. Monthly content delivered in weekly batches. Ads live within 48 hours of account access.</p>
+    </div>
+    <div class="tc-item">
+      <h4>Revisions</h4>
+      <p>One round of revisions included on the website build. Additional rounds at $150 AUD per round. Monthly content revised on request within the delivery window.</p>
+    </div>
+    <div class="tc-item">
+      <h4>Cancellation</h4>
+      <p>Website build is non-refundable once work begins. Monthly services can be cancelled anytime with 7 days notice. No lock-in, no exit fees.</p>
+    </div>
+    <div class="tc-item">
+      <h4>Ownership</h4>
+      <p>All website files and content are yours on completion. We hand over everything. No ongoing dependency on Alchemy to keep your site running.</p>
+    </div>
+    <div class="tc-item">
+      <h4>Your input</h4>
+      <p>We need logo files, studio photos, and any existing brand assets before we begin. Feedback on drafts within 48 hours keeps the timeline clean.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-section reveal">
+  <div class="section-label" style="justify-content: center; max-width: 400px; margin: 0 auto 48px;">Ready when you are</div>
+  <h2>The space exists.<br>Let's fill it.</h2>
+  <p>Reply to this proposal or reach out directly. We will lock in a time, confirm scope, and get moving the same week.</p>
+  <div class="cta-contact">hello@alchemyart.house</div>
+  <div style="margin-top: 60px; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text-muted); letter-spacing: 0.08em;">✦ &nbsp; Alchemy ArtHouse &nbsp; ✦ &nbsp; Byron Bay, NSW &nbsp; ✦ &nbsp; alchemyarthouse.com</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Alchemy <span>ArtHouse</span></div>
+  <p>Confidential — Prepared for Brendan McMullan / Aureus Art Studio</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
